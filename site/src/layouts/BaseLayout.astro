@@ -1,0 +1,119 @@
+---
+import SearchModal from '../components/SearchModal.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
+import { withBase } from '../lib/base';
+import '../styles/global.css';
+import '../styles/interactive.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  /** When false the page is excluded from the Pagefind search index. */
+  searchable?: boolean;
+}
+
+const { title, description = 'Interactive web dev interview preparation', searchable = true } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title} · Web Interview Playbook</title>
+    <script is:inline>
+      (() => {
+        let theme;
+        try { theme = localStorage.getItem('theme'); } catch {}
+        if (theme !== 'dark' && theme !== 'light') {
+          theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href={withBase('/')}>
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+          <circle cx="6.5" cy="17.5" r="3.4" />
+          <path d="M15 15 l6 6 m0 -6 l-6 6" />
+          <path d="M8 13 C 10 7, 14 8, 18 5.5" stroke-dasharray="3.5 3" />
+        </svg>
+        <span class="brand-text">Web Interview <strong>Playbook</strong></span>
+      </a>
+      <div class="header-actions">
+        <slot name="header-actions" />
+        <SearchModal />
+        <ThemeToggle />
+      </div>
+    </header>
+    <div class="shell">
+      <slot name="sidebar" />
+      <main id="main-content" data-pagefind-body={searchable ? true : undefined}><slot /></main>
+    </div>
+    <style>
+      .skip-link {
+        position: absolute;
+        top: -3rem;
+        left: 1rem;
+        z-index: 100;
+        background: var(--surface);
+        color: var(--text);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 0.5rem 0.85rem;
+        transition: top 0.15s ease;
+      }
+      .skip-link:focus {
+        top: 0.75rem;
+      }
+      .site-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        padding: 0.75rem 1.25rem;
+        border-bottom: 1px solid var(--border);
+        position: sticky;
+        top: 0;
+        background: var(--bg);
+        z-index: 10;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 0.55rem;
+        color: var(--text);
+        transition: opacity 0.15s ease;
+      }
+      .brand:hover {
+        text-decoration: none;
+        opacity: 0.85;
+      }
+      .brand-mark { width: 1.5rem; height: 1.5rem; color: var(--accent); flex-shrink: 0; }
+      .brand-mark path[stroke-dasharray] { stroke: var(--accent-2); }
+      .brand-text { font-size: 0.95rem; }
+      .brand strong {
+        font-family: var(--font-display);
+        font-weight: 400;
+        font-size: 0.95rem;
+        text-transform: uppercase;
+        letter-spacing: 0.02em;
+        color: var(--accent);
+      }
+      .header-actions { display: flex; gap: 0.5rem; align-items: center; }
+      .shell {
+        display: flex;
+        min-height: calc(100vh - 3.2rem);
+      }
+      main {
+        flex: 1;
+        min-width: 0;
+        padding: 2rem 1.5rem 4rem;
+      }
+    </style>
+    <script src="../scripts/progress-client.ts"></script>
+  </body>
+</html>

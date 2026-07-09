@@ -1,0 +1,47 @@
+/* Design system: "The Playbook" — a coach's tactics board for interview training.
+ * Light theme = playbook paper: warm off-white, deep board-green ink, marker orange.
+ * Dark theme = the chalkboard: green-black board, chalk text, chalk-mint + orange.
+ * Token NAMES are a contract with every widget/component — never rename, only retune. */
+:root {
+  --bg: #f4f4ef;
+  --surface: #fdfdfb;
+  --surface-2: #ebece3;
+  --text: #16281f;
+  --text-muted: #5b6d62;
+  --border: #d3d8cd;
+  --accent: #14614a;
+  --accent-contrast: #ffffff;
+  --accent-2: #e8590c;
+  --warn: #a15208;
+  --warn-bg: #fbeedd;
+  --fresh: #0e7a55;
+  --fresh-bg: #dcf1e6;
+  --radius: 8px;
+  --radius-lg: 14px;
+  --content-width: 72ch;
+  --font-display: 'Archivo Black', 'Arial Black', var(--font-sans);
+  --font-sans: 'Atkinson Hyperlegible', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+}
+
+[data-theme='dark'] {
+  --bg: #0e1c16;
+  --surface: #142420;
+  --surface-2: #1c3128;
+  --text: #e8eee6;
+  --text-muted: #98ae9f;
+  --border: #2b4236;
+  --accent: #6fd0a8;
+  --accent-contrast: #0e1c16;
+  --accent-2: #ff8a3d;
+  --warn: #f2b155;
+  --warn-bg: #3a2a10;
+  --fresh: #79d9ae;
+  --fresh-bg: #123527;
+}
+
+[data-theme='dark'] .astro-code,
+[data-theme='dark'] .astro-code span {
+  color: var(--shiki-dark) !important;
+  background-color: var(--shiki-dark-bg) !important;
+}
